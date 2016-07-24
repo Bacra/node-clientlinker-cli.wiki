@@ -18,4 +18,4 @@ linker 自带处理的client默认配置
 | `retry`      | 接口失败重试次数             | null    |
 | `anyToError` | 将所有错误信息转化为Error对象 | false   |
 
-[查看](https://github.com/Bacra/node-clientlinker/wiki/Self-Flows-Options) 更多自带flow的默认配置
+[点击查看](https://github.com/Bacra/node-clientlinker/wiki/Self-Flows-Options) 更多自带flow的默认配置

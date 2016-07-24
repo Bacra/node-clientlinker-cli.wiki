@@ -22,17 +22,20 @@ exports.initConfig = function(linkerOptions)
 
 ### runtime
 
-| Prototype       | Description                        |
-|-----------------|------------------------------------|
-| `methodKey`     | `linker.run()` 参数1，模块及调用方法  |
-| `query`         | `linker.run()` 参数2，路由信息       |
-| `body`          | `linker.run()` 参数3，请求主体       |
-| `runOptions`    | `linker.run()` 参数4，请求配置       |
-| `methodName`    | 从`methodKey` 解析到的调用方法       |
-| `client`        | client 模块对象                     |
-| `promise`       | `run`执行的Promise对象                     |
-| `timing`        | [耗时时间信息](#timing)             |
-| `retry`         | 已重试次数                          |
+| Prototype          | Description                        |
+|--------------------|------------------------------------|
+| `methodKey`        | `linker.run()` 参数1，模块及调用方法  |
+| `query`            | `linker.run()` 参数2，路由信息       |
+| `body`             | `linker.run()` 参数3，请求主体       |
+| `runOptions`       | `linker.run()` 参数4，请求配置       |
+| `methodName`       | 从`methodKey` 解析到的调用方法       |
+| `client`           | client 模块对象                     |
+| `linker`           | linker 模块对象                     |
+| `promise`          | `run`执行的Promise对象              |
+| `timing`           | 最后一次重试[耗时时间信息](#flowruntiming)             |
+| `retry`            | 数组，包含重试的[FlowsRun对象](#flowsrun)          |
+| `navigationStart`  | 运行开始时间，属于timing一部分        |
+| `lastFlow()`       | 获取当前最后执行的flow的[callback信息](#callback)  |
 
 
 ### callback
@@ -41,19 +44,37 @@ exports.initConfig = function(linkerOptions)
 |---------------------------|-------------------------|
 | `callback(err, data)`     | 返回错误信息和内容        |
 | `promise`                 | flow执行的Promise对象    |
+| `flow`                    | flow对象                 |
+| `timing`                  | flow执行过程中的[时间信息](#flowtiming)   |
 | `resolve(data)`           | `promise.reslove`       |
 | `reject(err)`             | `promise.reject`        |
 | `next(async)`             | 执行下一个flow，并且返回Promise对象，`!async`则自动在下一个flow Promise resolve后，自动执行`callback`  |
 
-### timing
 
-| Prototype 		        | Description             |
+### flowTiming
+
+| Prototype       | Description    |
+|-----------------|----------------|
+| `start`         | 开始时间        |
+| `end`           | 结束时间        |
+
+
+### FlowsRun
+
+| Prototype       | Description    |
+|-----------------|----------------|
+| `runnedFlows`   | 数组，包含正在或者已经执行的flow的[callbak信息](#callback)        |
+| `timing`        | [FlowRunTiming](#flowruntiming)        |
+| `promise`       | 主Promise对象   |
+| `lastFlow()`    | 获取当前最后执行的flow的[callback信息](#callback)  |
+
+
+### FlowRunTiming
+
+一次重试的起始和结束时间
+
+| Prototype                 | Description             |
 |---------------------------|-------------------------|
-| `navigationStart`         | `run` 调用时间           |
-| `lastFlowStart`           | 最后一个flow执行开始时间   |
-| `lastFlowEnd`             | 最后一个flow执行结束时间   |
-| `flowsStart`              | 第一个flow执行开始时间    |
-| `flowsEnd`                | 第一个flow执行结束时间    |
-| `flowStart_*`             | 具体flow执行开始时间      |
-| `flowEnd_*`               | 具体flow执行结束时间      |
+| `flowsStart`              | `flowsRun.run`开始时间    |
+| `flowsEnd`                | `flowsRun.run`结束时间    |
 
