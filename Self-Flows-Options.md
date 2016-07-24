@@ -8,7 +8,7 @@
 // example
 clientName: {
 	confighandler: {
-		methodName: function(query, body, callback, runOptions)
+		methodName: function(query, body, callback, options)
 		{
 			... do something ...
 			callback();
@@ -31,7 +31,7 @@ clientName: {
 `httpproxyKey`
 `httpproxyKeyRemain`
 
-### runOptions
+### options
 
 `timeout`
 
