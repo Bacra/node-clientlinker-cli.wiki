@@ -28,7 +28,7 @@ exports.initConfig = function(linkerOptions)
 | `query`            | `linker.run()` 参数2，路由信息       |
 | `body`             | `linker.run()` 参数3，请求主体       |
 | `options`          | `linker.run()` 参数4，请求配置       |
-| `methodName`       | 从`methodKey` 解析到的调用方法       |
+| `method`           | 从`methodKey` 解析到的调用方法       |
 | `client`           | client 模块对象                     |
 | `linker`           | linker 模块对象                     |
 | `promise`          | `run`执行的Promise对象              |
