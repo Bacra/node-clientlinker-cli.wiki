@@ -30,6 +30,7 @@ clientName: {
 `httpproxyErrorNext`
 `httpproxyKey`
 `httpproxyKeyRemain`
+`httpproxyNotRunWhenBindRoute`
 
 ### options
 
