@@ -29,6 +29,7 @@ exports.initConfig = function(linkerOptions)
 | `body`             | `linker.run()` 参数3，请求主体       |
 | `options`          | `linker.run()` 参数4，请求配置       |
 | `method`           | 从`action` 解析到的调用方法          |
+| `data`             | 运行中中间件产生的数据变量，例如：`data.source`表示执行来源，当前有`run` `httpproxy` `cli`三个取值；`httpproxyLevel`表示httpproxy执行次数      |
 | `client`           | client 模块对象                     |
 | `linker`           | linker 模块对象                     |
 | `promise`          | `run`执行的Promise对象              |
