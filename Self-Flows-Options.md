@@ -27,10 +27,10 @@ clientName: {
 `httpproxyHeaders`
 `httpproxyTimeout`
 `httpproxyProxy`
-`httpproxyErrorNext`
 `httpproxyKey`
 `httpproxyKeyRemain`
 `httpproxyNotRunWhenBindRoute`
+`httpproxyMaxLevel`
 
 ### options
 
