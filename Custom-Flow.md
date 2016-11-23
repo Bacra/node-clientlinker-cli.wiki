@@ -4,7 +4,7 @@
 exports = module.exports = flows;
 function flows(runtime, callback)
 {
-	callback.next();
+	return callback.next();
 }
 
 // 可选接口
@@ -49,7 +49,8 @@ exports.initConfig = function(linkerOptions)
 | `timing`                  | flow执行过程中的[时间信息](#flowtiming)   |
 | `resolve(data)`           | `promise.reslove`       |
 | `reject(err)`             | `promise.reject`        |
-| `next(async)`             | 执行下一个flow，并且返回Promise对象，`!async`则自动在下一个flow Promise resolve后，自动执行`callback`  |
+| `next()`                  | 执行下一个flow，并且返回Promise对象  |
+| `nextAndResolve()`        | 同`next`，并且自动在下一个flow Promise resolve后执行`callback`   |
 
 
 ### flowTiming
